@@ -1,15 +1,15 @@
 {
-  "name": "Afleveringsinfo",
-  "version": "1.2.1",
+  "name": "Episode Info",
+  "version": "1.3.0",
   "scrapers": [
     {
       "id": "episode-info",
-      "name": "📖 Afleveringsbeschrijving",
-      "description": "Toont de volledige beschrijving van een aflevering (TMDB; Engels, of de originele taal bij anderstalige series) bovenaan de streamlijst.",
-      "version": "1.2.1",
+      "name": "Synopsis",
+      "description": "Shows the full episode synopsis (TMDB) in the streams list. English, or the original language for non-English shows.",
+      "version": "1.3.0",
       "author": "nserweb",
       "supportedTypes": ["tv"],
-      "filename": "providers/episode-info.js?v=1.2.1",
+      "filename": "providers/episode-info.js?v=1.3.0",
       "enabled": true,
       "contentLanguage": ["en"],
       "formats": ["mp4"]

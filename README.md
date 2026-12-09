@@ -1,16 +1,16 @@
-# Nuvio-plugin: Afleveringsbeschrijving
+# Episode Info for Nuvio
 
-Zet de volledige beschrijving van een aflevering bovenaan de streamlijst in Nuvio (iOS). De tekst komt van TMDB, in het Engels. Bij series met een andere originele taal (bijv. Duits, Koreaans, Nederlands) krijg je de beschrijving in die taal, met Engels als terugval.
+A Nuvio (iOS) plugin that shows the full synopsis of an episode in the streams list, in a **Synopsis** section. Text comes from TMDB: English by default. Shows with another original language (German, Korean, Dutch…) get their synopsis in that language, with English as a fallback.
 
-## Installeren
+## Install
 
-1. Zet deze map in een **openbare** GitHub-repo, met `manifest.json` in de root en `providers/episode-info.js`.
-2. Open in Nuvio **Instellingen → Plugins → Repository toevoegen** en plak:
+1. In Nuvio, open **Settings → Plugins → Add repository** and paste:
    `https://raw.githubusercontent.com/nserweb/nuvio-episode-info/refs/heads/main/manifest.json`
-3. Ververs de lijst en zet **📖 Afleveringsbeschrijving** aan.
-4. Open een aflevering en ga naar de streams. Je ziet dan een item met "📖 S01E01 · titel" en daaronder de volledige beschrijving.
+2. Refresh and enable **Synopsis**.
+3. Open an episode's streams: the **Synopsis** section shows the episode title and the full description.
 
-## Let op
+## Notes
 
-- Het beschrijvingsitem is geen video. Tik er niet op om af te spelen.
-- Aanpassen kan bovenin `providers/episode-info.js`: `DEFAULT_LANGUAGE` (standaardtaal).
+- The synopsis card is not a video; tapping it won't play anything.
+- After an update, refresh the repository in Settings → Plugins (Nuvio otherwise refreshes every 6 hours).
+- Change `DEFAULT_LANGUAGE` at the top of `providers/episode-info.js` to use another default language.
