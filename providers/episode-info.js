@@ -1,6 +1,6 @@
 // Nuvio plugin: Afleveringsbeschrijving
-// Toont de volledige beschrijving van een aflevering (via TMDB) als "stream"-items
-// bovenaan de streamlijst, zodat je de hele tekst kunt lezen.
+// Toont de volledige beschrijving van een aflevering (via TMDB) als één "stream"-item
+// in de streamlijst, zodat je de hele tekst kunt lezen.
 // Let op: deze items zijn geen echte video. Niet op tikken om af te spelen.
 //
 // Geschreven zonder async/await (Hermes-beperking): alleen Promise-ketens.
@@ -10,7 +10,6 @@ var TMDB_BASE = "https://api.themoviedb.org/3";
 // Engels, behalve bij series waarvan de originele taal geen Engels is:
 // dan eerst de originele taal (bijv. "nl", "ko", "es"), met Engels als terugval.
 var DEFAULT_LANGUAGE = "en-US";
-var CHUNK_SIZE = 160; // max tekens per item, zodat niets wordt afgekapt
 var DUMMY_URL = "https://www.themoviedb.org/";
 
 function fetchJson(url) {
@@ -46,24 +45,6 @@ function fetchEpisode(tmdbId, season, episode, langs, langIndex) {
   });
 }
 
-// Splits tekst op zinsgrenzen (of woorden) in stukken van max CHUNK_SIZE tekens.
-function splitText(text, size) {
-  var words = text.split(/\s+/);
-  var chunks = [];
-  var current = "";
-  for (var i = 0; i < words.length; i++) {
-    var candidate = current ? current + " " + words[i] : words[i];
-    if (candidate.length > size && current) {
-      chunks.push(current);
-      current = words[i];
-    } else {
-      current = candidate;
-    }
-  }
-  if (current) chunks.push(current);
-  return chunks;
-}
-
 function pad(n) {
   return n < 10 ? "0" + n : String(n);
 }
@@ -82,17 +63,17 @@ function getStreams(tmdbId, mediaType, season, episode) {
     if (info.airDate) meta.push(info.airDate);
     if (info.runtime) meta.push(info.runtime + " min");
 
-    var chunks = splitText(info.overview, CHUNK_SIZE);
-    return chunks.map(function (chunk, idx) {
-      var label = chunks.length > 1 ? " (" + (idx + 1) + "/" + chunks.length + ")" : "";
-      return {
-        name: "📖 Beschrijving" + label,
-        title: (idx === 0 ? header + (meta.length ? "\n" + meta.join(" · ") : "") + "\n" : "") + chunk,
-        url: DUMMY_URL,
-        quality: "Info",
-        type: "direct"
-      };
-    });
+    // Nuvio toont alleen `name` (vet, kop) en een subregel opgebouwd uit
+    // quality • size • language; `title` wordt genegeerd als `name` bestaat.
+    // Beide tekstvelden hebben geen regellimiet, dus de volledige
+    // beschrijving gaat in `quality` (subregel), de kop + meta in `name`.
+    return [{
+      name: header + (meta.length ? "  ·  " + meta.join(" · ") : ""),
+      title: info.overview,
+      url: DUMMY_URL,
+      quality: info.overview,
+      type: "direct"
+    }];
   }).catch(function (err) {
     console.log("[EpisodeInfo] fout: " + (err && err.message));
     return [];
